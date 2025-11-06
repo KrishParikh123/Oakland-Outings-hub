@@ -1,0 +1,167 @@
+/* This file uses Tailwind CSS directives like @apply */
+/* stylelint-disable */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 224 71.4% 4.1%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 71.4% 4.1%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71.4% 4.1%;
+    --primary: 220.9 39.3% 11%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 220 14.3% 95.9%;
+    --secondary-foreground: 220.9 39.3% 11%;
+    --muted: 220 14.3% 95.9%;
+    --muted-foreground: 220 8.9% 46.1%;
+    --accent: 220 14.3% 95.9%;
+    --accent-foreground: 220.9 39.3% 11%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 224 71.4% 4.1%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 224 71.4% 4.1%;
+    --foreground: 210 20% 98%;
+    --card: 224 71.4% 4.1%;
+    --card-foreground: 210 20% 98%;
+    --popover: 224 71.4% 4.1%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 210 20% 98%;
+    --primary-foreground: 220.9 39.3% 11%;
+    --secondary: 215 27.9% 16.9%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 215 27.9% 16.9%;
+    --muted-foreground: 217.9 10.6% 64.9%;
+    --accent: 215 27.9% 16.9%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 215 27.9% 16.9%;
+    --input: 215 27.9% 16.9%;
+    --ring: 216 12.2% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Navbar base styling */
+  .navbar {
+    @apply fixed w-full top-0 left-0 z-50 flex flex-col bg-white shadow transition-all duration-300;
+  }
+
+  /* Navbar link updates */
+  .navbar a {
+    padding: 0 1.25rem; /* 20px */
+    margin: 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #1F3D2F; /* dark forest green */
+    position: relative;
+    @apply inline-flex items-center transition-colors duration-200;
+  }
+
+  /* Shared trigger pill */
+  .nav-trigger {
+    @apply text-lg font-medium text-green-700 hover:text-green-500 px-4 py-2 rounded-md;
+    /* text-shadow: 1px 1px 2px rgba(0,0,0,0.1); */
+  }
+
+  /* For items within the dropdown */
+  .dropdown-item {
+    @apply block rounded-md transition-colors duration-200 hover:bg-slate-100 focus:bg-slate-100 focus:outline-none;
+    padding: 12px 16px !important; /* User specified padding */
+    display: block !important; /* User specified display */
+    color: #374151; /* Default text color for simple items, Tailwind text-gray-700 */
+    font-size: 0.95rem; /* Default font size for simple items */
+    line-height: 1.5; /* Default line height */
+  }
+  /* For complex items with title/description structure */
+  .dropdown-item > div:first-child {
+    @apply text-base font-medium text-gray-900 mb-1;
+  }
+  .dropdown-item > p {
+    @apply text-sm text-gray-500 leading-snug;
+  }
+
+  /* Grid layout removed - we're now using single-column layout for all dropdowns */
+  /* Previous multi-column grid layout was causing circular dependencies */
+  .navigation-menu-content ul.single-column {
+    @apply flex flex-col gap-0; /* Simple list, no complex grid */
+  }
+
+  .navigation-menu-content li {
+    @apply m-0;
+  }
+
+  /* User-specified dividers */
+  .navigation-menu-content hr {
+    margin: 8px 0;
+    border: 0;
+    border-top: 1px solid #eee;
+  }
+
+  /* Underline slide animation for main nav links (if still desired) */
+  .navbar a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: #2F6F49;
+    transition: width .25s ease;
+  }
+  .navbar a:hover::after,
+  .navbar a.active::after {
+    width: 100%;
+  }
+
+  /* Join button accent */
+  .join-button {
+    background: #2F6F49;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    transition: transform .2s ease, background-color .2s ease;
+  }
+  .join-button:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Mobile drawer */
+  .drawer {
+    @apply fixed top-0 right-[-100%] w-72 h-full bg-white transition-all duration-300 z-50;
+  }
+  .drawer.open {
+    right: 0;
+  }
+  .backdrop {
+    @apply fixed inset-0 bg-black bg-opacity-50 opacity-0 pointer-events-none transition-opacity duration-300;
+  }
+  .drawer.open + .backdrop {
+    @apply opacity-50 pointer-events-auto;
+  }
+}
+
+/* Mobile responsiveness for dropdown - REMOVED due to circular dependency */
+/* We're now handling responsive styling with Tailwind classes directly in the TSX file */ 
